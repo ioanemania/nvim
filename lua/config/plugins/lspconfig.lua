@@ -1,5 +1,17 @@
 local lsp_servers = { "lua_ls", "ts_ls", "tinymist", "clangd", "zls", "ty" }
 
+local function get_godot_lsp_config()
+  local port = os.getenv("GDScript_Port") or "6005"
+  local cmd = vim.lsp.rpc.connect("127.0.0.1", tonumber(port))
+
+  ---@type vim.lsp.Config
+  return {
+    cmd = cmd,
+    filetypes = { "gd", "gdscript", "gdscript3" },
+    root_markers = { "project.godot", ".git" },
+  }
+end
+
 return {
   {
     "williamboman/mason.nvim",
@@ -36,6 +48,7 @@ return {
       local lspconfig = vim.lsp.config
       local servers = lsp_servers
 
+
       for _, server in ipairs(servers) do
         lspconfig(server, {
           capabilities = require("blink.cmp").get_lsp_capabilities(),
@@ -43,13 +56,8 @@ return {
         vim.lsp.enable(server)
       end
 
-      -- GODOT LSP
-      lspconfig("godotdev", {
-        editor_host = "127.0.0.1",      -- Godot editor host
-        editor_port = 6005,             -- Godot LSP port
-        debug_port = 6006,              -- Godot debugger port
-        autostart_editor_server = true, -- Enable auto start Nvim server
-      })
+      vim.lsp.config('gdscript', get_godot_lsp_config())
+      vim.lsp.enable('gdscript')
 
       local telescope_builtin = require("telescope.builtin")
 

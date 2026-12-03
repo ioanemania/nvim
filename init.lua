@@ -8,12 +8,13 @@ vim.g.diffs = {
 }
 
 require("config.lazy")
+require("config.godot")
 
 if vim.g.neovide then
-  vim.g.neovide_opacity = 1
-  vim.g.neovide_normal_opacity = 1
+  vim.g.neovide_opacity = 0.9
+  vim.g.neovide_normal_opacity = 0.9
   vim.g.neovide_window_blurred = true
-  vim.o.guifont = "Iosevka Big 27:h18"
+  vim.o.guifont = "RecMonoCasual Nerd Font Mono:h13.5"
 end
 
 vim.api.nvim_create_autocmd("ColorScheme", {
@@ -70,7 +71,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 })
 
 vim.api.nvim_create_autocmd("FileType", {
-  pattern = { "python", "lua", "rust" },
+  pattern = { "python", "lua", "rust", "gdscript" },
   callback = function()
     vim.treesitter.start()
   end,
@@ -83,5 +84,3 @@ vim.api.nvim_create_autocmd({ "BufLeave", "FocusLost" }, {
     end
   end,
 })
-
-vim.cmd("colorscheme gruvbox")

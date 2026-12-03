@@ -13,7 +13,10 @@ return {
       local actions = require("telescope.actions")
 
       require("telescope").setup({
-        defaults = themes.get_dropdown({
+        defaults = themes.get_ivy({
+          path_display = {
+            "truncate"
+          },
           border = true,
           previewer = false,
 
@@ -49,14 +52,19 @@ return {
       require("telescope").load_extension("fzf")
 
       vim.keymap.set("n", "<space>ff", function()
-        require("telescope.builtin").find_files({ previewer = false, disable_devicons = true })
+        require("telescope.builtin").find_files()
       end)
+
+      vim.keymap.set({"n", "t"}, "<M-o>", function()
+        require("telescope.builtin").find_files()
+      end)
+
       vim.keymap.set("n", "<space>fg", require("telescope.builtin").live_grep)
       vim.keymap.set("n", "<space>fh", function()
-        require("telescope.builtin").help_tags({ previewer = false })
+        require("telescope.builtin").help_tags()
       end)
       vim.keymap.set("n", "<space>fb", function()
-        require("telescope.builtin").buffers({ previewer = false })
+        require("telescope.builtin").buffers()
       end)
       vim.keymap.set("n", "<space>fw", function()
         require("telescope.builtin").grep_string()
@@ -65,7 +73,7 @@ return {
         require("telescope.builtin").grep_string()
       end)
       vim.keymap.set("n", "<space>en", function()
-        require("telescope.builtin").find_files({ cwd = vim.fn.stdpath("config"), previewer = false })
+        require("telescope.builtin").find_files({ cwd = vim.fn.stdpath("config") })
       end)
 
       vim.keymap.set("n", "<space>gc", function()

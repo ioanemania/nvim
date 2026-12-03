@@ -25,24 +25,9 @@ vim.g.maplocalleader = "\\"
 require("lazy").setup({
   spec = {
     { import = "config.plugins" },
-    {
-      "projekt0n/github-nvim-theme",
-      name = "github-theme",
-      lazy = false,    -- make sure we load this during startup if it is your main colorscheme
-      priority = 1000, -- make sure to load this before all the other start plugins
-      -- config = function()
-      --   require('github-theme').setup({})
-      --   vim.cmd("colorscheme github_dark_dimmed")
-      -- end,
-    },
 
-    {
-      "catppuccin/nvim",
-      name = "catppuccin",
-      lazy = false,
-      priority = 1000,
-      config = { flavour = "frappe" },
-    },
+    { "bluz71/vim-moonfly-colors", name = "moonfly", lazy = false, priority = 1000 },
+
     -- {
     --   "rebelot/kanagawa.nvim",
     --   name = "kanagawa",
@@ -83,48 +68,31 @@ require("lazy").setup({
     --
     -- },
 
-    {
-      "folke/tokyonight.nvim",
-      lazy = false,
-      priority = 1000,
-      opts = {
-        style = "storm",
-      },
-    },
-
-    { "ellisonleao/gruvbox.nvim" },
-    { "savq/melange-nvim" },
-
-    {
-      "wnkz/monoglow.nvim",
-      lazy = false,
-      priority = 1000,
-      opts = {},
-    },
-
     -- Lua
     {
       "f-person/auto-dark-mode.nvim",
       opts = {
-        -- your configuration comes here
-        -- or leave it empty to use the default settings
-        -- refer to the configuration section below
+        set_dark_mode = function()
+          vim.cmd("colorscheme moonfly")
+        end,
+        set_light_mode = function()
+          vim.cmd("colorscheme moonfly")
+        end,
+        update_interval = 3000,
+        fallback = "dark",
       },
     },
 
-    -- {
-    --   "f-person/auto-dark-mode.nvim",
-    --   opts = {
-    --     set_dark_mode = function()
-    --       vim.api.nvim_set_option_value("background", "dark", {})
-    --       vim.cmd("colorscheme github_dark_dimmed")
-    --     end,
-    --     set_light_mode = function()
-    --       vim.api.nvim_set_option_value("background", "light", {})
-    --       vim.cmd("colorscheme github_light")
-    --     end,
-    --   }
-    -- },
+    { "rebelot/kanagawa.nvim" },
+
+    {
+      "EdenEast/nightfox.nvim",
+      opts = {
+        options = {
+          transparent = false,
+        },
+      },
+    },
   },
   -- Configure any other settings here. See the documentation for more details.
   -- colorscheme that will be used when installing plugins.

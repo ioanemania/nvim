@@ -1,0 +1,12 @@
+{
+  "SQLAlchemy Query": {
+    "prefix": "query",
+    "body": [
+      "query = (",
+      "\tdb_session.query($1)",
+      "\t.filter($2)",
+      ")"
+    ],
+    "description": "SQLAlchemy Query with Filter"
+  }
+}

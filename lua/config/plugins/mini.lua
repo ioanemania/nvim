@@ -15,6 +15,7 @@ return {
       }
 
       vim.keymap.set("n", "<space>bd", ":lua MiniBufremove.delete()<cr>")
+      vim.keymap.set("n", "<C-w>w", ":lua MiniBufremove.delete()<cr>")
     end
   },
 }

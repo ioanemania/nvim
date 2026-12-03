@@ -1,37 +1,9 @@
-vim.g.diffs = {
-  integrations = {
-    neogit = true,
-    neojj = true,
-    gitsigns = true,
-    telescope = true,
-  },
-}
-
-require("config.lazy")
-require("config.godot")
-
 if vim.g.neovide then
   vim.g.neovide_opacity = 0.9
   vim.g.neovide_normal_opacity = 0.9
   vim.g.neovide_window_blurred = true
   vim.o.guifont = "RecMonoCasual Nerd Font Mono:h13.5"
 end
-
-vim.api.nvim_create_autocmd("ColorScheme", {
-  callback = function()
-    -- Make Telescope transparent
-    vim.api.nvim_set_hl(0, "TelescopeNormal", { bg = "none" })
-    vim.api.nvim_set_hl(0, "TelescopeBorder", { bg = "none" })
-    vim.api.nvim_set_hl(0, "TelescopePromptTitle", { bg = "none" })
-    vim.api.nvim_set_hl(0, "TelescopePromptBorder", { bg = "none" })
-    vim.api.nvim_set_hl(0, "TelescopePreviewTitle", { bg = "none" })
-    vim.api.nvim_set_hl(0, "TelescopeResultsTitle", { bg = "none" })
-
-    -- Optional: If using other floating windows
-    vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
-    vim.api.nvim_set_hl(0, "FloatBorder", { bg = "none" })
-  end,
-})
 
 vim.opt.shiftwidth = 4
 vim.opt.tabstop = 4
@@ -70,17 +42,3 @@ vim.api.nvim_create_autocmd("TextYankPost", {
   end,
 })
 
-vim.api.nvim_create_autocmd("FileType", {
-  pattern = { "python", "lua", "rust", "gdscript" },
-  callback = function()
-    vim.treesitter.start()
-  end,
-})
-
-vim.api.nvim_create_autocmd({ "BufLeave", "FocusLost" }, {
-  callback = function()
-    if not vim.bo.readonly and vim.fn.expand("%") ~= "" and vim.bo.buftype == "" then
-      vim.api.nvim_command('silent update')
-    end
-  end,
-})

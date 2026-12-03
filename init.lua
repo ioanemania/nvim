@@ -5,6 +5,8 @@ if vim.g.neovide then
   vim.o.guifont = "RecMonoCasual Nerd Font Mono:h13.5"
 end
 
+vim.g.mapleader = " "
+
 vim.opt.shiftwidth = 4
 vim.opt.tabstop = 4
 vim.opt.clipboard = "unnamedplus"
@@ -15,19 +17,19 @@ vim.opt.cursorline = true
 vim.opt.winborder = "rounded"
 vim.opt.fillchars:append({ eob = " " })
 vim.opt.wrap = false
+vim.opt.cmdheight = 0
 
-vim.opt.foldmethod = "expr"
-vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
-vim.opt.foldlevel = 99
-vim.opt.foldlevelstart = 99
+vim.opt.laststatus = 3
+vim.opt.showtabline = 2
+vim.opt.termguicolors = true
 
 local map = vim.keymap.set
 map("n", "<space><space>x", "<cmd>source %<cr>")
 map("n", "<space>x", ":.lua<cr>")
 map("v", "<space>x", ":lua<cr>")
 
-map("n", "<C-d>", "<C-d>zz")
-map("n", "<C-u>", "<C-u>zz")
+-- map("n", "<C-d>", "<C-d>zz")
+-- map("n", "<C-u>", "<C-u>zz")
 
 map("n", "<C-n>", "<cmd>cnext<cr>")
 map("n", "<C-p>", "<cmd>cprev<cr>")
